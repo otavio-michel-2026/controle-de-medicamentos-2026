@@ -21,7 +21,7 @@ class Program
         }
         catch (JsonException)
         {
-            Console.WriteLine("Erro".ColorirString("#FF7F7F"));
+            Console.WriteLine("Erro".ColorirString(Cores.Erro));
             Console.WriteLine("\nOcorreu um erro ao ler dados salvos:\n JSON em formato inválido");
             Utilidades.MensagemEnter();
             return;
