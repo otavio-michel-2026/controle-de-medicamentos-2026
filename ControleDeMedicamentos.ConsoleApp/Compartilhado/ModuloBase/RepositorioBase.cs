@@ -2,14 +2,24 @@ namespace ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
 
 public abstract class RepositorioBase<T> : IRepositorio<T> where T : EntidadeBase<T>
 {
+    protected readonly ContextoJson contexto;
     public List<T> Registros { get; } = [];
     public int Quantidade => Registros.Count;
     public bool TemRegistros => Quantidade != 0;
+
+    public RepositorioBase(ContextoJson contexto)
+    {
+        this.contexto = contexto;
+        Registros = CarregarRegistros();
+    }
+
+    protected abstract List<T> CarregarRegistros();
 
     public void AdicionarEntidade(T entidade)
     {
         entidade.Id = Guid.NewGuid();
         Registros.Add(entidade);
+        contexto.Salvar();
     }
 
     protected bool EditarEntidade(T? entidade, T entidadeEditada)
@@ -17,6 +27,7 @@ public abstract class RepositorioBase<T> : IRepositorio<T> where T : EntidadeBas
         if (entidade is null || !Registros.Contains(entidade))
             return false;
         entidade.AtualizarEntidade(entidadeEditada);
+        contexto.Salvar();
         return true;
     }
 
@@ -29,7 +40,10 @@ public abstract class RepositorioBase<T> : IRepositorio<T> where T : EntidadeBas
     {
         if (entidade is null)
             return false;
-        return Registros.Remove(entidade);
+        if (!Registros.Remove(entidade))
+            return false;
+        contexto.Salvar();
+        return true;
     }
 
     public bool RemoverEntidade(Guid id)
