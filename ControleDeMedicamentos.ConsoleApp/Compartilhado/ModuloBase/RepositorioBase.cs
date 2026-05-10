@@ -15,7 +15,7 @@ public abstract class RepositorioBase<T> : IRepositorio<T> where T : EntidadeBas
 
     protected abstract List<T> CarregarRegistros();
 
-    public void AdicionarEntidade(T entidade)
+    public void Adicionar(T entidade)
     {
         entidade.Id = Guid.NewGuid();
         Registros.Add(entidade);
@@ -31,7 +31,7 @@ public abstract class RepositorioBase<T> : IRepositorio<T> where T : EntidadeBas
         return true;
     }
 
-    public bool EditarEntidade(Guid id, T entidadeEditada)
+    public bool Editar(Guid id, T entidadeEditada)
     {
         return EditarEntidade(ObterPorId(id), entidadeEditada);
     }
@@ -46,7 +46,7 @@ public abstract class RepositorioBase<T> : IRepositorio<T> where T : EntidadeBas
         return true;
     }
 
-    public bool RemoverEntidade(Guid id)
+    public bool Remover(Guid id)
     {
         return RemoverEntidade(ObterPorId(id));
     }
