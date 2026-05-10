@@ -10,8 +10,8 @@ public static class Utilidades
             Console.Clear();
             Console.WriteLine(titulo);
             for (int i = 0; i < opcoes.Length; i++)
-                Console.WriteLine(i == indiceSelecionado ? $" > {opcoes[i]}" : $"   {opcoes[i]}");
-            Console.WriteLine("⇅ Selecionar | ↲ Confirmar");
+                Console.WriteLine(i == indiceSelecionado ? $" {">".ColorirString(Cores.Titulo)} {opcoes[i]}" : $"   {opcoes[i]}");
+            Console.WriteLine("⇅ Selecionar | ↲ Confirmar".ColorirString(Cores.Titulo));
             ConsoleKey key = Console.ReadKey(true).Key;
 
             switch (key)
