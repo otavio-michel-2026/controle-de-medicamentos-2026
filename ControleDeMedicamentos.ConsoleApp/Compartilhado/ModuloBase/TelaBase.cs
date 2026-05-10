@@ -48,6 +48,7 @@ public abstract class TelaBase<T> : ITela<T> where T : EntidadeBase<T>
 
         Console.WriteLine($"{entidade.Id}".ColorirString(Cores.Sucesso));
         Console.WriteLine($"Cadastro realizado com sucesso!");
+        Utilidades.MensagemEnter();
     }
     public virtual void Editar()
     {
@@ -58,6 +59,7 @@ public abstract class TelaBase<T> : ITela<T> where T : EntidadeBase<T>
 
         Console.WriteLine($"{entidade.Id}".ColorirString(Cores.Sucesso));
         Console.WriteLine($"Edição realizada com sucesso!");
+        Utilidades.MensagemEnter();
     }
     public virtual void Remover()
     {
@@ -66,13 +68,13 @@ public abstract class TelaBase<T> : ITela<T> where T : EntidadeBase<T>
 
         if (!repositorio.Remover(entidade.Id))
         {
-            Console.WriteLine("Erro".ColorirString(Cores.Erro));
-            Console.WriteLine("Ocorreu um erro na remoção.");
+            Utilidades.MensagemErro("Ocorreu um erro na remoção.");
             return;
         }
 
         Console.WriteLine($"{entidade.Id}".ColorirString(Cores.Sucesso));
         Console.WriteLine($"Remoção realizada com sucesso!");
+        Utilidades.MensagemEnter();
     }
     public abstract void Visualizar();
     public abstract T Selecionar(string? titulo = null, List<T>? entidadesIgnoradas = null);
