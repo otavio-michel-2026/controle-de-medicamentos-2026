@@ -34,4 +34,12 @@ public static class Utilidades
         Console.WriteLine(mensagem ?? "Pressione ENTER para continuar…");
         while (Console.ReadKey(true).Key != ConsoleKey.Enter) ;
     }
+
+    public static void MensagemErro(string mensagem)
+    {
+        Console.Clear();
+        Console.WriteLine("Erro".ColorirString(Cores.Erro));
+        Console.WriteLine(mensagem);
+        MensagemEnter();
+    }
 }
