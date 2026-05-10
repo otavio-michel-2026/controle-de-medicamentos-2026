@@ -6,6 +6,6 @@ public interface ITela<T> where T : EntidadeBase<T>
     public void Cadastrar();
     public void Editar();
     public void Remover();
-    public void Visualizar();
+    protected void Visualizar();
     public T Selecionar(List<T>? entidadesIgnoradas);
 }
