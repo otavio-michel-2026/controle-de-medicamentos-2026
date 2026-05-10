@@ -1,6 +1,6 @@
 namespace ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
 
-public abstract class TelaBase<T> where T : EntidadeBase<T>
+public abstract class TelaBase<T> : ITela<T> where T : EntidadeBase<T>
 {
     protected readonly IRepositorio<T> repositorio;
     protected string tituloSingular;
@@ -74,8 +74,8 @@ public abstract class TelaBase<T> where T : EntidadeBase<T>
         Console.WriteLine($"{entidade.Id}".ColorirString(Cores.Sucesso));
         Console.WriteLine($"Remoção realizada com sucesso!");
     }
-    protected abstract void Visualizar();
+    public abstract void Visualizar();
     public abstract T Selecionar(string? titulo = null, List<T>? entidadesIgnoradas = null);
-    protected abstract T ObterDadosValidos(List<T>? entidadesIgnoradas = null);
+    protected abstract T ObterDadosValidos();
     protected abstract void MenuEditar(string titulo, T entidade);
 }
