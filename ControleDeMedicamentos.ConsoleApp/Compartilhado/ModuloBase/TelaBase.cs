@@ -46,8 +46,10 @@ public abstract class TelaBase<T> : ITela<T> where T : EntidadeBase<T>
 
         repositorio.Adicionar(entidade);
 
+        Console.Clear();
         Console.WriteLine($"{entidade.Id}".ColorirString(Cores.Sucesso));
         Console.WriteLine($"Cadastro realizado com sucesso!");
+        Console.WriteLine();
         Utilidades.MensagemEnter();
     }
     public virtual void Editar()
@@ -55,11 +57,16 @@ public abstract class TelaBase<T> : ITela<T> where T : EntidadeBase<T>
         string titulo = $"Editar {tituloSingular}".ColorirString(Cores.Titulo);
         T entidade = Selecionar(titulo);
 
-        MenuEditar(titulo, entidade);
+        bool foiEditado = MenuEditar(titulo, entidade);
 
-        Console.WriteLine($"{entidade.Id}".ColorirString(Cores.Sucesso));
-        Console.WriteLine($"Edição realizada com sucesso!");
-        Utilidades.MensagemEnter();
+        if (foiEditado)
+        {
+            Console.Clear();
+            Console.WriteLine($"{entidade.Id}".ColorirString(Cores.Sucesso));
+            Console.WriteLine($"Edição realizada com sucesso!");
+            Console.WriteLine();
+            Utilidades.MensagemEnter();
+        }
     }
     public virtual void Remover()
     {
@@ -72,12 +79,14 @@ public abstract class TelaBase<T> : ITela<T> where T : EntidadeBase<T>
             return;
         }
 
+        Console.Clear();
         Console.WriteLine($"{entidade.Id}".ColorirString(Cores.Sucesso));
         Console.WriteLine($"Remoção realizada com sucesso!");
+        Console.WriteLine();
         Utilidades.MensagemEnter();
     }
     public abstract void Visualizar();
     public abstract T Selecionar(string? titulo = null, List<T>? entidadesIgnoradas = null);
     protected abstract T ObterDadosValidos();
-    protected abstract void MenuEditar(string titulo, T entidade);
+    protected abstract bool MenuEditar(string titulo, T entidade);
 }
