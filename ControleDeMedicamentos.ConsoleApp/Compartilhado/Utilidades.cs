@@ -29,4 +29,9 @@ public static class Utilidades
             }
         }
     }
+    public static void MensagemEnter(string? mensagem = null)
+    {
+        Console.WriteLine(mensagem ?? "Pressione ENTER para continuar…");
+        while (Console.ReadKey(true).Key != ConsoleKey.Enter) ;
+    }
 }
