@@ -10,7 +10,6 @@
   <ItemGroup>
     <Folder Include="Apresentacao\" />
     <Folder Include="Compartilhado\ModuloBase\" />
-    <Folder Include="Dominio\" />
     <Folder Include="Infraestrutura\" />
   </ItemGroup>
 

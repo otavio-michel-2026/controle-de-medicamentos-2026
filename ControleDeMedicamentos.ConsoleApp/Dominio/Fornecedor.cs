@@ -1,0 +1,35 @@
+using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
+
+namespace ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
+
+public class Fornecedor : EntidadeBase<Fornecedor>
+{
+    public string Nome { get; set; } = string.Empty;
+    public string Telefone { get; set; } = string.Empty;
+    public string CNPJ { get; set; } = string.Empty;
+
+    public Fornecedor() { }
+
+    public Fornecedor(string nome, string telefone, string cnpj)
+    {
+        Nome = nome;
+        Telefone = telefone;
+        CNPJ = cnpj;
+    }
+
+    public Fornecedor(Fornecedor fornecedor) : this(fornecedor.Nome, fornecedor.Telefone, fornecedor.CNPJ) { }
+
+    public override void AtualizarEntidade(Fornecedor fornecedor)
+    {
+        Nome = fornecedor.Nome;
+        Telefone = fornecedor.Telefone;
+        CNPJ = fornecedor.CNPJ;
+    }
+
+    public override bool EhIgual(Fornecedor fornecedor)
+    {
+        if (Nome != fornecedor.Nome || Telefone != fornecedor.Telefone || CNPJ != fornecedor.CNPJ)
+            return false;
+        return true;
+    }
+}

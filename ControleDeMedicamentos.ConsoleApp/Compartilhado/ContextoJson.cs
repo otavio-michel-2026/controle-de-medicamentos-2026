@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
 
 namespace ControleDeMedicamentos.ConsoleApp.Compartilhado;
 
@@ -7,6 +8,8 @@ public class ContextoJson
 {
     private readonly string caminhoArquivo;
     private readonly JsonSerializerOptions opcoes;
+
+    public List<Fornecedor> Fornecedores { get; set; } = [];
 
     public ContextoJson()
     {
@@ -37,5 +40,7 @@ public class ContextoJson
         ContextoJson? contexto = JsonSerializer.Deserialize<ContextoJson>(jsonString, opcoes);
 
         if (contexto is null) return;
+
+        Fornecedores = contexto.Fornecedores;
     }
 }
