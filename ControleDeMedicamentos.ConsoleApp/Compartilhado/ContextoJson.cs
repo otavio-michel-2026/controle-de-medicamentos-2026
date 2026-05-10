@@ -1,0 +1,41 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace ControleDeMedicamentos.ConsoleApp.Compartilhado;
+
+public class ContextoJson
+{
+    private readonly string caminhoArquivo;
+    private readonly JsonSerializerOptions opcoes;
+
+    public ContextoJson()
+    {
+        string caminhoAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string caminhoPasta = Path.Combine(caminhoAppData, "ControleDeMedicamentos");
+
+        Directory.CreateDirectory(caminhoPasta);
+        caminhoArquivo = Path.Combine(caminhoPasta, "dadosSalvos.json");
+        opcoes = new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+            ReferenceHandler = ReferenceHandler.Preserve
+        };
+    }
+
+    public void Salvar()
+    {
+        string jsonString = JsonSerializer.Serialize(this, opcoes);
+        File.WriteAllText(caminhoArquivo, jsonString);
+    }
+    public void Carregar()
+    {
+        if (!File.Exists(caminhoArquivo)) return;
+
+        string jsonString = File.ReadAllText(caminhoArquivo);
+
+        ContextoJson? contexto = JsonSerializer.Deserialize<ContextoJson>(jsonString, opcoes);
+
+        if (contexto is null) return;
+    }
+}
