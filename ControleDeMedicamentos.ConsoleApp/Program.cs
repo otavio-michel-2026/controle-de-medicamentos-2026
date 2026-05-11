@@ -3,6 +3,7 @@ using System.Text.Json;
 using ControleDeMedicamentos.ConsoleApp.Apresentacao;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
+using ControleDeMedicamentos.ConsoleApp.Dominio;
 using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
 using ControleDeMedicamentos.ConsoleApp.Infraestrutura;
 
@@ -31,6 +32,8 @@ class Program
 
         IRepositorio<Fornecedor> repositorioFornecedores = new RepositorioFornecedor(contexto);
         ITela<Fornecedor> telaFornecedor = new TelaFornecedor(repositorioFornecedores);
+        IRepositorio<Medicamento> repositorioMedicamentos = new RepositorioMedicamento(contexto);
+        ITela<Medicamento> telaMedicamento = new TelaMedicamento(repositorioMedicamentos, repositorioFornecedores);
 
         while (true)
         {
@@ -42,6 +45,7 @@ class Program
                 case 1:
                     break;
                 case 2:
+                    telaMedicamento.Menu();
                     break;
                 case 3:
                     break;
