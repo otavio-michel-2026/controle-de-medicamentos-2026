@@ -9,6 +9,7 @@ public class Medicamento : EntidadeBase<Medicamento>
     public string Descricao { get; set; } = string.Empty;
     public int Quantidade { get; set; }
     public Fornecedor Fornecedor { get; set; } = null!;
+    public bool EmFalta => Quantidade < 20;
 
     public Medicamento() { }
     

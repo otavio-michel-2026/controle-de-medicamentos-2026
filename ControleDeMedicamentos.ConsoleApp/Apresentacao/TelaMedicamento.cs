@@ -15,14 +15,15 @@ public class TelaMedicamento : TelaBase<Medicamento>
 
     public override void Visualizar()
     {
-        string modelo = "{0, -15} | {1, -25} | {2 , -10} | {3 , -15} | {4, -36}";
+        string modelo = "{0, -15} | {1, -25} | {2 , -2} | {3 , -15} | {4, -36}";
 
         Console.Clear();
         Console.WriteLine(tituloPlural.Capitalizar().ColorirString(Cores.Titulo));
-        Console.WriteLine(modelo, "Nome", "Descricao", "Quantidade", "Fornecedor", "Id");
+        Console.WriteLine(modelo, "Nome", "Descricao", "N°", "Fornecedor", "Id");
 
         foreach (Medicamento m in repositorio.Registros)
-            Console.WriteLine(modelo, m.Nome, m.Descricao, m.Quantidade, m.Fornecedor.Nome, m.Id);
+            Console.WriteLine(modelo, m.Nome, m.Descricao, m.EmFalta ? $"{m.Quantidade}".ColorirString(Cores.Aviso) : m.Quantidade, m.Fornecedor.Nome, m.Id);
+
         Utilidades.MensagemEnter();
     }
 
