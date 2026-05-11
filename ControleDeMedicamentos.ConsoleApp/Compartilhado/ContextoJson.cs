@@ -46,6 +46,8 @@ public class ContextoJson
         if (contexto is null) return;
 
         Fornecedores = contexto.Fornecedores;
+        Pacientes = contexto.Pacientes;
         Medicamentos = contexto.Medicamentos;
+        Funcionarios = contexto.Funcionarios;
     }
 }
