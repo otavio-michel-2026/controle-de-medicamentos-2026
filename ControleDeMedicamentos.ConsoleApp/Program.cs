@@ -39,6 +39,9 @@ class Program
         IRepositorio<Medicamento> repositorioMedicamentos = new RepositorioMedicamento(contexto);
         ITela<Medicamento> telaMedicamento = new TelaMedicamento(repositorioMedicamentos, repositorioFornecedores);
 
+        IRepositorio<Funcionario> repositorioFuncionario = new RepositorioFuncionario(contexto);
+        ITela<Funcionario> telaFuncionario = new TelaFuncionario(repositorioFuncionario);
+
         while (true)
         {
             switch (Utilidades.SelecionarOpcao(titulo, opcoes))
@@ -53,6 +56,7 @@ class Program
                     telaMedicamento.Menu();
                     break;
                 case 3:
+                    telaFuncionario.Menu();
                     break;
                 case 4:
                     break;
