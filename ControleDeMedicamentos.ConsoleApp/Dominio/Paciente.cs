@@ -4,10 +4,10 @@ namespace ControleDeMedicamentos.ConsoleApp.Dominio;
 
 public class Paciente : EntidadeBase<Paciente>
 {
-    string Nome { get; set; } = string.Empty;
-    string Telefone { get; set; } = string.Empty;
-    string CartaoSUS { get; set; } = string.Empty;
-    string CPF { get; set; } = string.Empty;
+    public string Nome { get; set; } = string.Empty;
+    public string Telefone { get; set; } = string.Empty;
+    public string CartaoSUS { get; set; } = string.Empty;
+    public string CPF { get; set; } = string.Empty;
 
     public Paciente() { }
 
