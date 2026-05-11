@@ -6,9 +6,7 @@ namespace ControleDeMedicamentos.ConsoleApp.Infraestrutura;
 
 public class RepositorioFornecedor : RepositorioBase<Fornecedor>
 {
-    public RepositorioFornecedor(ContextoJson contexto) : base(contexto)
-    {
-    }
+    public RepositorioFornecedor(ContextoJson contexto) : base(contexto) { }
 
     protected override List<Fornecedor> CarregarRegistros()
     {

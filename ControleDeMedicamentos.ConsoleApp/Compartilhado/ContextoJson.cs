@@ -11,6 +11,7 @@ public class ContextoJson
     private readonly JsonSerializerOptions opcoes;
 
     public List<Fornecedor> Fornecedores { get; set; } = [];
+    public List<Paciente> Pacientes { get; set; } = [];
     public List<Medicamento> Medicamentos { get; set; } = [];
 
     public ContextoJson()

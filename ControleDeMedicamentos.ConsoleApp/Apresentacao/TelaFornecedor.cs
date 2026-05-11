@@ -134,7 +134,7 @@ public class TelaFornecedor : TelaBase<Fornecedor>
 
             if (string.IsNullOrWhiteSpace(cnpj))
             {
-                Utilidades.MensagemErro("O telefone é obrigatório.");
+                Utilidades.MensagemErro("O CNPJ é obrigatório.");
                 continue;
             }
 

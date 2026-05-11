@@ -32,6 +32,10 @@ class Program
 
         IRepositorio<Fornecedor> repositorioFornecedores = new RepositorioFornecedor(contexto);
         ITela<Fornecedor> telaFornecedor = new TelaFornecedor(repositorioFornecedores);
+
+        IRepositorio<Paciente> repositorioPaciente = new RepositorioPaciente(contexto);
+        ITela<Paciente> telaPaciente = new TelaPaciente(repositorioPaciente);
+
         IRepositorio<Medicamento> repositorioMedicamentos = new RepositorioMedicamento(contexto);
         ITela<Medicamento> telaMedicamento = new TelaMedicamento(repositorioMedicamentos, repositorioFornecedores);
 
@@ -43,6 +47,7 @@ class Program
                     telaFornecedor.Menu();
                     break;
                 case 1:
+                    telaPaciente.Menu();
                     break;
                 case 2:
                     telaMedicamento.Menu();
