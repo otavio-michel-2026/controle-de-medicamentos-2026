@@ -7,6 +7,7 @@ public class Fornecedor : EntidadeBase<Fornecedor>
     public string Nome { get; set; } = string.Empty;
     public string Telefone { get; set; } = string.Empty;
     public string CNPJ { get; set; } = string.Empty;
+    public List<Medicamento> medicamentos = [];
 
     public Fornecedor() { }
 
@@ -18,6 +19,16 @@ public class Fornecedor : EntidadeBase<Fornecedor>
     }
 
     public Fornecedor(Fornecedor fornecedor) : this(fornecedor.Nome, fornecedor.Telefone, fornecedor.CNPJ) { }
+
+    public void AdicionarMedicamento(Medicamento medicamento)
+    {
+        medicamentos.Add(medicamento);
+    }
+
+    public void RemoverMedicamento(Medicamento medicamento)
+    {
+        medicamentos.Remove(medicamento);
+    }
 
     public override void AtualizarEntidade(Fornecedor fornecedor)
     {
