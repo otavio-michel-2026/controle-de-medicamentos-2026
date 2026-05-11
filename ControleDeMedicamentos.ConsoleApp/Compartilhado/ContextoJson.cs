@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using ControleDeMedicamentos.ConsoleApp.Dominio;
 using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
 
 namespace ControleDeMedicamentos.ConsoleApp.Compartilhado;
@@ -10,6 +11,7 @@ public class ContextoJson
     private readonly JsonSerializerOptions opcoes;
 
     public List<Fornecedor> Fornecedores { get; set; } = [];
+    public List<Medicamento> Medicamentos { get; set; } = [];
 
     public ContextoJson()
     {
@@ -42,5 +44,6 @@ public class ContextoJson
         if (contexto is null) return;
 
         Fornecedores = contexto.Fornecedores;
+        Medicamentos = contexto.Medicamentos;
     }
 }
