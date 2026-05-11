@@ -52,7 +52,7 @@ public class TelaFornecedor : TelaBase<Fornecedor>
                 case 3:
                     if (fornecedorEditado.EhIgual(fornecedor))
                         return false;
-                    fornecedor.AtualizarEntidade(fornecedorEditado);
+                    repositorio.Editar(fornecedor.Id, fornecedorEditado);
                     return true;
             }
         }

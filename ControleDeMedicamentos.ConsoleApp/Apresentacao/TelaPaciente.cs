@@ -53,7 +53,7 @@ public class TelaPaciente : TelaBase<Paciente>
                 case 4:
                     if (pacienteEditado.EhIgual(paciente))
                         return false;
-                    paciente.AtualizarEntidade(pacienteEditado);
+                    repositorio.Editar(paciente.Id, pacienteEditado);
                     return true;
             }
         }

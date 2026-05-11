@@ -49,7 +49,7 @@ public class TelaFuncionario : TelaBase<Funcionario>
                 case 3:
                     if (funcionarioEditado.EhIgual(funcionario))
                         return false;
-                    funcionario.AtualizarEntidade(funcionarioEditado);
+                    repositorio.Editar(funcionario.Id, funcionarioEditado);
                     return true;
             }
         }
