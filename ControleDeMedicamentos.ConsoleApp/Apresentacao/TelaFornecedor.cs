@@ -11,7 +11,7 @@ public class TelaFornecedor : TelaBase<Fornecedor>
 
     public override void Visualizar()
     {
-        string modelo = "{0, -15} | {1, -15} | {2 , 14} | {3, 36}";
+        string modelo = "{0, -15} | {1, -15} | {2 , -14} | {3, -36}";
 
         Console.Clear();
         Console.WriteLine(tituloPlural.Capitalizar().ColorirString(Cores.Titulo));
