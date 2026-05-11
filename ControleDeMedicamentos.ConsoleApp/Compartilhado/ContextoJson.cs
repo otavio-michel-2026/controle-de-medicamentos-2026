@@ -13,6 +13,7 @@ public class ContextoJson
     public List<Fornecedor> Fornecedores { get; set; } = [];
     public List<Paciente> Pacientes { get; set; } = [];
     public List<Medicamento> Medicamentos { get; set; } = [];
+    public List<Funcionario> Funcionarios { get; set; } = [];
 
     public ContextoJson()
     {
