@@ -125,13 +125,13 @@ public class TelaMedicamento : TelaBase<Medicamento>
 
             if (nome.Length < 5)
             {
-                Utilidades.MensagemErro("O nome deve ter pelo menos 5 letras.");
+                Utilidades.MensagemErro("A descrição deve ter pelo menos 5 letras.");
                 continue;
             }
 
             if (nome.Length > 255)
             {
-                Utilidades.MensagemErro("O nome deve ter no máximo 255 letras.");
+                Utilidades.MensagemErro("A descrição deve ter no máximo 255 letras.");
                 continue;
             }
 
