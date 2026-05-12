@@ -4,6 +4,7 @@ using ControleDeMedicamentos.ConsoleApp.Apresentacao;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
 using ControleDeMedicamentos.ConsoleApp.Dominio;
+using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloEstoque;
 using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
 using ControleDeMedicamentos.ConsoleApp.Infraestrutura;
 
@@ -29,6 +30,13 @@ class Program
             Utilidades.MensagemEnter();
             return;
         }
+        catch (NotSupportedException)
+        {
+            Console.WriteLine("Erro".ColorirString(Cores.Erro));
+            Console.WriteLine("\nOcorreu um erro ao ler dados salvos:\n Tipo de dado não suportado para desserialização");
+            Utilidades.MensagemEnter();
+            return;
+        }
 
         IRepositorio<Fornecedor> repositorioFornecedores = new RepositorioFornecedor(contexto);
         ITela<Fornecedor> telaFornecedor = new TelaFornecedor(repositorioFornecedores);
@@ -41,6 +49,9 @@ class Program
 
         IRepositorio<Funcionario> repositorioFuncionario = new RepositorioFuncionario(contexto);
         ITela<Funcionario> telaFuncionario = new TelaFuncionario(repositorioFuncionario);
+
+        IRepositorioRequisicao repositorioRequisicao = new RepositorioRequisicao(contexto);
+        TelaEstoque telaEstoque = new(repositorioRequisicao, repositorioMedicamentos, repositorioFuncionario, repositorioPaciente);
 
         while (true)
         {
@@ -59,6 +70,7 @@ class Program
                     telaFuncionario.Menu();
                     break;
                 case 4:
+                    telaEstoque.Menu();
                     break;
                 case 5:
                     return;
