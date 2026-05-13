@@ -1,9 +1,8 @@
 using System.Text.RegularExpressions;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
-using ControleDeMedicamentos.ConsoleApp.Dominio;
 
-namespace ControleDeMedicamentos.ConsoleApp.Apresentacao;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloPaciente;
 
 public class TelaPaciente : TelaBase<Paciente>
 {

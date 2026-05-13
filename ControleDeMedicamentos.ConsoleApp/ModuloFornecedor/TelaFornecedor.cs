@@ -1,9 +1,8 @@
 using System.Text.RegularExpressions;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
-using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
 
-namespace ControleDeMedicamentos.ConsoleApp.Apresentacao;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloFornecedor;
 
 public class TelaFornecedor : TelaBase<Fornecedor>
 {

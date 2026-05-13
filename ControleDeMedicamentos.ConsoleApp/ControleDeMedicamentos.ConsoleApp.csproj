@@ -8,7 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Apresentacao\" />
     <Folder Include="Compartilhado\ModuloBase\" />
   </ItemGroup>
 

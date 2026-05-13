@@ -1,6 +1,7 @@
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
+using ControleDeMedicamentos.ConsoleApp.ModuloMedicamento;
 
-namespace ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloFornecedor;
 
 public class Fornecedor : EntidadeBase<Fornecedor>
 {

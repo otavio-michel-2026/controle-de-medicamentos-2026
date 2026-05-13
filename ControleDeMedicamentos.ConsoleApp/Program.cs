@@ -1,12 +1,12 @@
 ﻿using System.Text;
 using System.Text.Json;
-using ControleDeMedicamentos.ConsoleApp.Apresentacao;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
-using ControleDeMedicamentos.ConsoleApp.Dominio;
-using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloEstoque;
-using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
-using ControleDeMedicamentos.ConsoleApp.Infraestrutura;
+using ControleDeMedicamentos.ConsoleApp.ModuloEstoque;
+using ControleDeMedicamentos.ConsoleApp.ModuloFornecedor;
+using ControleDeMedicamentos.ConsoleApp.ModuloFuncionario;
+using ControleDeMedicamentos.ConsoleApp.ModuloMedicamento;
+using ControleDeMedicamentos.ConsoleApp.ModuloPaciente;
 
 class Program
 {

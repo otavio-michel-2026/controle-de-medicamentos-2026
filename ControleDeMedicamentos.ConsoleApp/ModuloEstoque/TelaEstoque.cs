@@ -1,10 +1,10 @@
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
-using ControleDeMedicamentos.ConsoleApp.Dominio;
-using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloEstoque;
-using static ControleDeMedicamentos.ConsoleApp.Dominio.ModuloEstoque.RequisicaoSaida;
+using ControleDeMedicamentos.ConsoleApp.ModuloFuncionario;
+using ControleDeMedicamentos.ConsoleApp.ModuloMedicamento;
+using ControleDeMedicamentos.ConsoleApp.ModuloPaciente;
 
-namespace ControleDeMedicamentos.ConsoleApp.Apresentacao;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloEstoque;
 
 public class TelaEstoque
 {

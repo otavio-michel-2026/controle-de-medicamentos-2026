@@ -1,8 +1,10 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ControleDeMedicamentos.ConsoleApp.Dominio;
-using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloEstoque;
-using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
+using ControleDeMedicamentos.ConsoleApp.ModuloEstoque;
+using ControleDeMedicamentos.ConsoleApp.ModuloFornecedor;
+using ControleDeMedicamentos.ConsoleApp.ModuloFuncionario;
+using ControleDeMedicamentos.ConsoleApp.ModuloMedicamento;
+using ControleDeMedicamentos.ConsoleApp.ModuloPaciente;
 
 namespace ControleDeMedicamentos.ConsoleApp.Compartilhado;
 

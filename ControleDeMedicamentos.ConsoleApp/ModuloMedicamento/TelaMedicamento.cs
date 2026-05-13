@@ -1,9 +1,8 @@
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
-using ControleDeMedicamentos.ConsoleApp.Dominio;
-using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloFornecedor;
+using ControleDeMedicamentos.ConsoleApp.ModuloFornecedor;
 
-namespace ControleDeMedicamentos.ConsoleApp.Apresentacao;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloMedicamento;
 
 public class TelaMedicamento : TelaBase<Medicamento>
 {

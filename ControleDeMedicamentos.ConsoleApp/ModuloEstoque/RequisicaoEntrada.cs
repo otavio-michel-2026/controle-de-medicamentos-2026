@@ -1,4 +1,7 @@
-namespace ControleDeMedicamentos.ConsoleApp.Dominio.ModuloEstoque;
+using ControleDeMedicamentos.ConsoleApp.ModuloFuncionario;
+using ControleDeMedicamentos.ConsoleApp.ModuloMedicamento;
+
+namespace ControleDeMedicamentos.ConsoleApp.ModuloEstoque;
 
 public class RequisicaoEntrada : Requisicao
 {

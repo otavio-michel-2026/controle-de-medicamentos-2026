@@ -1,8 +1,7 @@
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
-using ControleDeMedicamentos.ConsoleApp.Dominio.ModuloEstoque;
 
-namespace ControleDeMedicamentos.ConsoleApp.Infraestrutura;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloEstoque;
 
 public class RepositorioRequisicao : RepositorioBase<Requisicao>, IRepositorioRequisicao
 {

@@ -1,6 +1,6 @@
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
 
-namespace ControleDeMedicamentos.ConsoleApp.Dominio;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloFuncionario;
 
 public class Funcionario : EntidadeBase<Funcionario>
 {

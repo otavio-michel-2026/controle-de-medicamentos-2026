@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
 
-namespace ControleDeMedicamentos.ConsoleApp.Dominio.ModuloEstoque;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloEstoque;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$tipoRequisicao")]
 [JsonDerivedType(typeof(RequisicaoEntrada), "entrada")]

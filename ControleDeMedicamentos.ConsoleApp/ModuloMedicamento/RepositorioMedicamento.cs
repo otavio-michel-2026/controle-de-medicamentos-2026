@@ -1,8 +1,7 @@
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
-using ControleDeMedicamentos.ConsoleApp.Dominio;
 
-namespace ControleDeMedicamentos.ConsoleApp.Infraestrutura;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloMedicamento;
 
 public class RepositorioMedicamento : RepositorioBase<Medicamento>
 {

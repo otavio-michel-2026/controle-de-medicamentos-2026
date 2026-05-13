@@ -1,10 +1,8 @@
-using System;
 using System.Text.RegularExpressions;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado;
 using ControleDeMedicamentos.ConsoleApp.Compartilhado.ModuloBase;
-using ControleDeMedicamentos.ConsoleApp.Dominio;
 
-namespace ControleDeMedicamentos.ConsoleApp.Apresentacao;
+namespace ControleDeMedicamentos.ConsoleApp.ModuloFuncionario;
 
 public class TelaFuncionario : TelaBase<Funcionario>
 {
