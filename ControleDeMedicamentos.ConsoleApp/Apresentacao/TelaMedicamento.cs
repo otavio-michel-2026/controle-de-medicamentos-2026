@@ -13,6 +13,15 @@ public class TelaMedicamento : TelaBase<Medicamento>
         this.repositorioFornecedor = repositorioFornecedor;
     }
 
+    public override void Cadastrar()
+    {
+        if (!repositorioFornecedor.TemRegistros)
+        {
+            Utilidades.MensagemErro("Adicione pelo menos um fornecedor para cadastrar um medicamento.");
+            return;
+        }
+        base.Cadastrar();
+    }
     public override void Visualizar()
     {
         string modelo = "{0, -15} | {1, -25} | {2 , -2} | {3 , -15} | {4, -36}";
